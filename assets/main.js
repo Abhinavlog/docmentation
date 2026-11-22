@@ -2,7 +2,11 @@
 (function () {
   var d = document, root = d.documentElement, $ = function (s, c) { return (c || d).querySelector(s); }, $$ = function (s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); };
   d.body.classList.remove('no-js');
-  var y = $('#y'); if (y) y.textContent = new Date().getFullYear();
+  var y = $('#y, .year'); if (y) y.textContent = new Date().getFullYear();
+  var topBtn = $('#top-btn');
+  if (topBtn) {
+    topBtn.onclick = function () { window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  }
 
   /* Theme toggle */
   var tb = $('#theme');
@@ -13,6 +17,7 @@
   if (nav && mb) {
     mb.onclick = function () { var o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); };
     $$('.mobile a', nav).forEach(function (a) { a.onclick = function () { nav.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); }; });
+    $$('ul a', nav).forEach(function (a) { a.onclick = function () { nav.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); }; });
   }
 
   /* Tabs (component library) */
@@ -33,11 +38,11 @@
   /* Reveal on scroll + play demos only while visible */
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
-    $$('.rv').forEach(function (el) { io.observe(el); });
+    $$('.rv,.reveal').forEach(function (el) { io.observe(el); });
     var so = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('on', e.isIntersecting); }); }, { threshold: .25 });
     $$('.stage').forEach(function (el) { so.observe(el); });
   } else {
-    $$('.rv').forEach(function (el) { el.classList.add('in'); });
+    $$('.rv,.reveal').forEach(function (el) { el.classList.add('in'); });
     $$('.stage').forEach(function (el) { el.classList.add('on'); });
   }
 
