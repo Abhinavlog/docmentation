@@ -1,0 +1,16 @@
+name = "zemgeez-contact"
+main = "contact.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+preview_urls = false
+
+[vars]
+TO_EMAIL = "zemgeez.works.contact@gmail.com"
+# Resend's test sender works without a domain, but only delivers to the email
+# your Resend account was created with. Switch to e.g. "Zemgeez <hello@yourdomain.com>"
+# after verifying a domain in Resend.
+FROM_EMAIL = "Zemgeez Contact <onboarding@resend.dev>"
+ALLOWED_ORIGINS = "https://abhinavlog.github.io"
+
+# The API key is a secret, not a var. Set it with:
+#   npx wrangler secret put RESEND_API_KEY
