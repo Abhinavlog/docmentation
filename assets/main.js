@@ -55,7 +55,7 @@
     $$('input,select,textarea', cf).forEach(function (el) { if (el.name) data[el.name] = el.value; });
     function show(msg, ok) { st.textContent = msg; st.className = 'form-status ' + (ok ? 'ok' : 'err'); }
     if (!url) {
-      location.href = 'mailto:zemgeez.works.contact@gmail.com?subject=' + encodeURIComponent('Enquiry: ' + data.type + ' from ' + data.name) +
+      location.href = 'mailto:slatestostates@gmail.com?subject=' + encodeURIComponent('Enquiry: ' + data.type + ' from ' + data.name) +
         '&body=' + encodeURIComponent(data.message + '\n\n' + data.name + ' (' + data.email + ')');
       return;
     }
@@ -63,7 +63,7 @@
     fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || 'Send failed'); }); })
       .then(function () { cf.reset(); show("Thanks! Your message is on its way. We'll reply within one business day.", true); })
-      .catch(function (e) { show((e.message && e.message !== 'Failed to fetch' ? e.message : 'Could not send.') + ' Please email zemgeez.works.contact@gmail.com instead.', false); })
+      .catch(function (e) { show((e.message && e.message !== 'Failed to fetch' ? e.message : 'Could not send.') + ' Please email slatestostates@gmail.com instead.', false); })
       .then(function () { btn.disabled = false; btn.textContent = 'Send message'; });
   });
 

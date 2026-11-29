@@ -1,12 +1,12 @@
 # Contact form backend
 
 The contact form on `index.html` posts to this Cloudflare Worker, which sends
-the enquiry to `zemgeez.works.contact@gmail.com` through Resend. The Resend API
+the enquiry to `slatestostates@gmail.com` through Resend. The Resend API
 key stays inside Cloudflare, never in the website code.
 
 ## One-time setup (about 10 minutes)
 
-1. **Resend:** sign up at https://resend.com **using `zemgeez.works.contact@gmail.com`**.
+1. **Resend:** sign up at https://resend.com **using `slatestostates@gmail.com`**.
    Without a verified domain, Resend only delivers to the account's own email.
    Create an API key (API Keys → Create, permission "Sending access").
 2. **Cloudflare:** create a free account at https://dash.cloudflare.com.

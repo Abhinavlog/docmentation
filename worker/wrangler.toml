@@ -5,7 +5,7 @@ workers_dev = true
 preview_urls = false
 
 [vars]
-TO_EMAIL = "zemgeez.works.contact@gmail.com"
+TO_EMAIL = "slatestostates@gmail.com"
 # Resend's test sender works without a domain, but only delivers to the email
 # your Resend account was created with. Switch to e.g. "Zemgeez <hello@yourdomain.com>"
 # after verifying a domain in Resend.
