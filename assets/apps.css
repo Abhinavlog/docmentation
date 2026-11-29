@@ -51,7 +51,7 @@
 #top-btn{position:fixed;right:20px;bottom:20px;width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:18px;cursor:pointer}
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}.reveal.in{opacity:1;transform:none}
 
-/* Match the shared Zemgeez visual language used on the home page. */
+/* Match the shared Slates to States visual language used on the home page. */
 .apps-page{font-family:var(--font)}
 .apps-page .nav{border-bottom:1px solid var(--border)}
 .apps-page .nav ul{font-size:15px}

@@ -1,11 +1,11 @@
 /**
- * Zemgeez contact form -> Resend -> inbox.
+ * Slates to States contact form -> Resend -> inbox.
  *
  * Runs as a Cloudflare Worker so the Resend API key never reaches the browser.
  * Secrets / vars (see worker/README.md):
  *   RESEND_API_KEY   secret   from resend.com/api-keys
  *   TO_EMAIL         var      inbox that receives enquiries
- *   FROM_EMAIL       var      "Zemgeez Contact <onboarding@resend.dev>" until you verify a domain
+ *   FROM_EMAIL       var      "Slates to States Contact <onboarding@resend.dev>" until you verify a domain
  *   ALLOWED_ORIGINS  var      comma-separated sites allowed to post to this worker
  */
 

@@ -33,5 +33,5 @@ Logs: `npx wrangler tail` while submitting the form.
 ## Later: own domain
 
 After verifying a domain in Resend, change `FROM_EMAIL` in `wrangler.toml`
-(e.g. `Zemgeez <hello@yourdomain.com>`), add the domain to `ALLOWED_ORIGINS`
+(e.g. `Slates to States <hello@yourdomain.com>`), add the domain to `ALLOWED_ORIGINS`
 if the site moves there, and run `npx wrangler deploy` again.

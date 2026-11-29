@@ -1,4 +1,4 @@
-/* Zemgeez — shared script (~2 KB). Theme, menu, tabs, filters, reveal, demo playback, video carousel. */
+/* Slates to States — shared script (~2 KB). Theme, menu, tabs, filters, reveal, demo playback, video carousel. */
 (function () {
   var d = document, root = d.documentElement, $ = function (s, c) { return (c || d).querySelector(s); }, $$ = function (s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); };
   d.body.classList.remove('no-js');
