@@ -88,3 +88,39 @@
 @media(max-width:900px){.app-hero>.wrap{grid-template-columns:1fr}.hero-phones{margin-top:20px}.templates{grid-template-columns:1fr}.feat-grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:720px){.apps-page .nav ul{display:none}.apps-page .nav.open ul{display:flex;position:absolute;left:0;right:0;top:72px;flex-direction:column;align-items:flex-start;padding:18px 22px;background:var(--bg);border-bottom:1px solid var(--border)}.apps-page .menu-btn{display:grid;place-items:center}.apps-page section{padding:64px 0}.app-hero{padding:50px 0}.app-hero h1{font-size:68px}.hero-phones{height:350px}.mini-phone{width:180px;height:330px}.vs{grid-template-columns:1fr}.vs-badge{display:none}.panels{grid-template-columns:1fr}.panel,.panel.wide{grid-column:auto}.tpl{grid-template-columns:140px 1fr}.tpl-phone{padding-inline:12px}.feat-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.apps-page footer .wrap{align-items:flex-start;flex-direction:column}}
 @media(max-width:480px){.app-hero h1{font-size:54px}.hero-phones{transform:scale(.86);margin-inline:-30px}.tpl{grid-template-columns:1fr}.tpl-phone{height:220px}.tpl-phone .ui{max-width:180px;margin:auto}.stores{flex-direction:column;align-items:center}.actions{flex-direction:column}}
+
+/* ---------- Template cards: phones sized to fit, nothing clipped ---------- */
+.tpl{align-items:stretch}
+.tpl-phone{height:auto;min-height:248px;padding:16px 18px 0;display:flex;align-items:flex-end;justify-content:center}
+.tpl-phone .ui{width:100%;max-width:150px;height:232px;padding:12px 11px;display:flex;flex-direction:column;gap:8px;overflow:hidden;box-shadow:0 -6px 24px -8px rgba(0,0,0,.35)}
+.tpl-phone .ui>*{margin:0;flex:none}
+.tpl-phone .ui-top{font-size:10px;line-height:14px}
+.tpl-phone .ui-search{height:24px;padding:5px 7px;font-size:9px;line-height:14px;color:#8a8a9a}
+.tpl-phone .ui-grid{gap:6px}
+.tpl-phone .ui-grid.prod i{height:40px;display:flex}
+.tpl-phone .ui-grid.prod s{flex:1;height:auto;margin:6px}
+.tpl-phone .ui-card{height:70px;border-radius:12px;position:relative;display:flex;align-items:flex-end}
+.tpl-phone .ui-card.tall{height:72px}
+.tpl-phone .ui-card em{font-style:normal;font-size:10px;font-weight:800;color:#fff;padding:7px 8px}
+.tpl-phone .ui-card em.play{position:absolute;inset:0;margin:auto;width:28px;height:28px;padding:0;border-radius:50%;background:rgba(255,255,255,.92);color:var(--red);display:grid;place-items:center;font-size:11px}
+.tpl-phone .ui-list{gap:6px}
+.tpl-phone .ui-list i{height:22px}
+.tpl-phone .ui-cal{gap:3px}
+.tpl-phone .ui-cal i{height:18px}
+.tpl-phone .ui-slots i{font-size:8px;padding:5px 1px;font-style:normal}
+.tpl-phone .ui-ring{width:70px;height:70px;border-width:10px;margin:2px auto;font-size:13px}
+.tpl-phone .ui-bars{height:46px}
+.tpl-phone .ui-progress{height:7px;margin:0}
+.tpl-phone .ui-map{height:78px}
+.tpl-phone .ui-line{height:8px}
+.tpl-phone .ui-row{gap:6px}
+.tpl-phone .ui-row i{height:38px;border-radius:10px}
+.tpl-phone .ui-feed{gap:6px}
+.tpl-phone .ui-feed i{height:30px;display:flex;align-items:center}
+.tpl-phone .ui-feed s{margin:0 8px;height:7px}
+.tpl-phone .ui-btn{margin-top:auto;height:32px;font-size:10px;letter-spacing:.02em;white-space:nowrap}
+.tpl-body{display:flex;flex-direction:column;justify-content:center}
+@media(max-width:480px){
+  .tpl-phone{min-height:0;height:auto;padding-top:18px}
+  .tpl-phone .ui{max-width:170px;margin:0 auto}
+}
