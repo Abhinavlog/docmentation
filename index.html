@@ -34,7 +34,7 @@
       </button>
     </div>
   </div>
-  <div class="mobile"><a href="#services">Services</a><a href="work/index.html">Work</a><a href="solutions.html">Solutions</a><a href="apps.html">Apps</a><a href="#components">Components</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+  <div class="mobile"><a href="#services">Services</a><a href="work/index.html">Work</a><a href="solutions.html">Solutions</a><a href="apps.html">Apps</a><a href="#components">Components</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#calculator">Calculator</a>
     <a href="#contact" class="btn btn-primary" style="margin-top:14px;color:#fff;border:0">Start a project</a>
   </div>
 </header>
@@ -521,6 +521,129 @@
   </div>
 </section>
 
+<!-- ================= RATE CALCULATOR ================= -->
+<!-- All prices are USD and live in the data-* attributes below; the script reads them.
+     Platform: data-min / data-max set the range; data-plus="1" shows "+" when a quote reaches the max (open-ended).
+     Features, extra pages and support: data-web / data-android / data-ios hold the price per platform. -->
+<section id="calculator" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="head center rv">
+      <span class="eyebrow">Rate calculator</span>
+      <h2 style="margin-top:16px">Build your quote <span class="grad">in a minute.</span></h2>
+      <p class="lead">Choose a website or a mobile app, then pick the features you want. You'll get an estimate and a reference number. Email us that number to see what's new on offer.</p>
+    </div>
+    <form class="calc rv" id="rate-calc" novalidate>
+      <div class="calc-opts">
+        <fieldset>
+          <legend><b>1</b>Platform</legend>
+          <div class="calc-types calc-plat">
+            <label class="calc-opt"><input type="radio" name="platform" value="web" data-name="Website" data-min="150" data-max="1500" data-plus="1" data-unit="page" checked><span><strong>Website</strong><small>Landing pages, stores, web apps</small><em>$150 – $1,500+</em></span></label>
+            <label class="calc-opt"><input type="radio" name="platform" value="android" data-name="Android app" data-min="500" data-max="10000" data-plus="1" data-unit="screen"><span><strong>Android app</strong><small>Google Play ready</small><em>$500 – $10,000+</em></span></label>
+            <label class="calc-opt"><input type="radio" name="platform" value="ios" data-name="iOS app" data-min="1000" data-max="50000" data-plus="0" data-unit="screen"><span><strong>iOS app</strong><small>iPhone &amp; iPad, App Store ready</small><em>$1,000 – $50,000</em></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><b>2</b>Project size</legend>
+          <div class="calc-types" data-for="web">
+            <label class="calc-opt"><input type="radio" name="base-web" value="Landing page" data-price="150" checked><span><strong>Landing page</strong><small>One focused page</small><em>$150</em></span></label>
+            <label class="calc-opt"><input type="radio" name="base-web" value="Business website" data-price="400"><span><strong>Business website</strong><small>Up to 5 pages</small><em>$400</em></span></label>
+            <label class="calc-opt"><input type="radio" name="base-web" value="Shopify store" data-price="700"><span><strong>Shopify store</strong><small>Custom theme, ready to sell</small><em>$700</em></span></label>
+            <label class="calc-opt"><input type="radio" name="base-web" value="Next.js / React web app" data-price="1000"><span><strong>Next.js / React web app</strong><small>Dashboards, SaaS, headless</small><em>$1,000</em></span></label>
+          </div>
+          <div class="calc-types" data-for="android" hidden>
+            <label class="calc-opt"><input type="radio" name="base-android" value="Basic Android app" data-price="500" checked><span><strong>Basic app</strong><small>Up to 5 screens, no backend</small><em>$500</em></span></label>
+            <label class="calc-opt"><input type="radio" name="base-android" value="Standard Android app" data-price="2000"><span><strong>Standard app</strong><small>Database, API, up to 12 screens</small><em>$2,000</em></span></label>
+            <label class="calc-opt"><input type="radio" name="base-android" value="Advanced Android app" data-price="4500"><span><strong>Advanced app</strong><small>Real-time features, admin panel</small><em>$4,500</em></span></label>
+            <label class="calc-opt"><input type="radio" name="base-android" value="Marketplace Android app" data-price="7000"><span><strong>Marketplace / on-demand</strong><small>Multi-user, maps, live tracking</small><em>$7,000</em></span></label>
+          </div>
+          <div class="calc-types" data-for="ios" hidden>
+            <label class="calc-opt"><input type="radio" name="base-ios" value="Basic iOS app" data-price="1000" checked><span><strong>Basic app</strong><small>Up to 5 screens, no backend</small><em>$1,000</em></span></label>
+            <label class="calc-opt"><input type="radio" name="base-ios" value="Standard iOS app" data-price="5000"><span><strong>Standard app</strong><small>Database, API, up to 12 screens</small><em>$5,000</em></span></label>
+            <label class="calc-opt"><input type="radio" name="base-ios" value="Advanced iOS app" data-price="15000"><span><strong>Advanced app</strong><small>Real-time features, admin panel</small><em>$15,000</em></span></label>
+            <label class="calc-opt"><input type="radio" name="base-ios" value="Enterprise iOS app" data-price="30000"><span><strong>Enterprise app</strong><small>Integrations, security, scale</small><em>$30,000</em></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><b>3</b><span class="calc-unit-title">Extra pages</span></legend>
+          <div class="calc-step">
+            <button type="button" class="icon-btn" data-step="-1" aria-label="Fewer">−</button>
+            <input type="number" id="calc-pages" name="pages" value="0" min="0" max="50" data-web="25" data-android="150" data-ios="300" aria-label="Extra pages or screens">
+            <button type="button" class="icon-btn" data-step="1" aria-label="More">+</button>
+            <span class="muted calc-unit-note"></span>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><b>4</b>Features</legend>
+          <div class="calc-feats">
+            <label class="calc-chip"><input type="checkbox" name="feat" value="Admin panel / CMS" data-web="100" data-android="800" data-ios="2000"><span>Admin panel / CMS<em></em></span></label>
+            <label class="calc-chip"><input type="checkbox" name="feat" value="Payments / checkout" data-web="120" data-android="700" data-ios="2500"><span>Payments / checkout<em></em></span></label>
+            <label class="calc-chip"><input type="checkbox" name="feat" value="Booking &amp; appointments" data-web="100" data-android="600" data-ios="2000"><span>Booking &amp; appointments<em></em></span></label>
+            <label class="calc-chip"><input type="checkbox" name="feat" value="User accounts &amp; login" data-web="120" data-android="800" data-ios="3000"><span>User accounts &amp; login<em></em></span></label>
+            <label class="calc-chip"><input type="checkbox" name="feat" value="Multi-language" data-web="80" data-android="400" data-ios="1500"><span>Multi-language<em></em></span></label>
+            <label class="calc-chip"><input type="checkbox" name="feat" value="Advanced SEO setup" data-app="App Store optimisation" data-web="60" data-android="300" data-ios="800"><span><i>Advanced SEO setup</i><em></em></span></label>
+            <label class="calc-chip"><input type="checkbox" name="feat" value="Speed optimisation" data-app="Performance tuning" data-web="50" data-android="400" data-ios="1000"><span><i>Speed optimisation</i><em></em></span></label>
+            <label class="calc-chip"><input type="checkbox" name="feat" value="Email marketing integration" data-app="Push notifications" data-web="50" data-android="300" data-ios="1000"><span><i>Email marketing integration</i><em></em></span></label>
+            <label class="calc-chip"><input type="checkbox" name="feat" value="Custom animations" data-web="80" data-android="500" data-ios="1500"><span>Custom animations<em></em></span></label>
+            <label class="calc-chip"><input type="checkbox" name="feat" value="Analytics &amp; tracking" data-web="40" data-android="200" data-ios="600"><span>Analytics &amp; tracking<em></em></span></label>
+            <label class="calc-chip"><input type="checkbox" name="feat" value="Copywriting" data-web="60" data-android="200" data-ios="500"><span>Copywriting<em></em></span></label>
+            <label class="calc-chip"><input type="checkbox" name="feat" value="Logo &amp; brand kit" data-web="80" data-android="250" data-ios="600"><span>Logo &amp; brand kit<em></em></span></label>
+          </div>
+        </fieldset>
+
+        <div class="calc-two">
+          <fieldset>
+            <legend><b>5</b>Timeline</legend>
+            <select name="speed" aria-label="Timeline">
+              <option value="Standard" data-pct="0">Standard timeline</option>
+              <option value="Priority" data-pct="15">Priority (+15%)</option>
+              <option value="Rush" data-pct="30">Rush (+30%)</option>
+            </select>
+          </fieldset>
+          <fieldset>
+            <legend><b>6</b>Support after launch</legend>
+            <select name="support" aria-label="Support after launch">
+              <option value="30 days included" data-web="0" data-android="0" data-ios="0">30 days (included)</option>
+              <option value="3-month care plan" data-web="45" data-android="300" data-ios="800">3-month care plan</option>
+              <option value="6-month care plan" data-web="80" data-android="550" data-ios="1500">6-month care plan</option>
+              <option value="12-month care plan" data-web="150" data-android="1000" data-ios="3000">12-month care plan</option>
+            </select>
+          </fieldset>
+        </div>
+      </div>
+
+      <aside class="calc-sum">
+        <h3>Your estimate</h3>
+        <p class="calc-range"></p>
+        <ul class="calc-lines" aria-live="polite"></ul>
+        <div class="calc-total"><span>Estimated total</span><strong id="calc-total">$0</strong></div>
+        <p class="calc-cap" hidden></p>
+        <input name="cname" placeholder="Your name" required autocomplete="name" maxlength="60" aria-label="Your name">
+        <input name="cemail" type="email" placeholder="Email address (to check offers)" autocomplete="email" maxlength="200" aria-label="Email address">
+        <select name="country" required aria-label="Country">
+          <option value="">Select your country</option>
+          <option value="IN">India</option><option value="US">United States</option><option value="GB">United Kingdom</option>
+          <option value="CA">Canada</option><option value="AU">Australia</option><option value="AE">United Arab Emirates</option>
+          <option value="SG">Singapore</option><option value="DE">Germany</option><option value="FR">France</option>
+          <option value="NL">Netherlands</option><option value="NZ">New Zealand</option><option value="SA">Saudi Arabia</option>
+          <option value="ZA">South Africa</option><option value="OT">Other</option>
+        </select>
+        <button class="btn btn-white" type="submit">Calculate & get reference</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+        <div class="calc-ref" hidden>
+          <span>Your reference number</span>
+          <div><code id="calc-ref"></code><span class="calc-acts"><button type="button" class="calc-copy" aria-label="Copy reference number">Copy</button><button type="button" class="calc-copy calc-check" aria-label="Send these details to us to check offers">Check</button></span></div>
+          <p class="calc-check-status" role="status" aria-live="polite"></p>
+          <a id="calc-mail" href="mailto:slatestostates@gmail.com">Email this reference to see what's new on offer →</a>
+        </div>
+        <p class="calc-note">Estimate only, in USD. We confirm a fixed price within 24 hours.</p>
+      </aside>
+    </form>
+  </div>
+</section>
+
 <!-- ================= CTA / CONTACT ================= -->
 <section id="contact" style="padding-top:0">
   <div class="wrap">
@@ -551,7 +674,7 @@
   <div class="wrap">
     <div class="foot">
       <div><a href="index.html" class="logo"><b>S</b>Slates to States</a><p class="muted" style="margin-top:10px;max-width:320px;font-size:14px">Fast Shopify stores and React websites, built from a component system.</p></div>
-      <nav aria-label="Footer"><a href="#services">Services</a><a href="work/index.html">Work</a><a href="solutions.html">Solutions</a><a href="apps.html">Apps</a><a href="#components">Components</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+      <nav aria-label="Footer"><a href="#services">Services</a><a href="work/index.html">Work</a><a href="solutions.html">Solutions</a><a href="apps.html">Apps</a><a href="#components">Components</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#calculator">Calculator</a><a href="#contact">Contact</a></nav>
     </div>
     <p class="copy">© <span id="y">2026</span> Slates to States Studio. All rights reserved.</p>
   </div>

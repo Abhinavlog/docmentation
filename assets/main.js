@@ -67,6 +67,134 @@
       .then(function () { btn.disabled = false; btn.textContent = 'Send message'; });
   });
 
+  /* Rate calculator: platform (web / android / ios) sets prices and range; reference APRF-<MON>-<COUNTRY>-<NAME>-<TOTAL> */
+  var rc = $('#rate-calc');
+  if (rc) {
+    var pages = $('#calc-pages', rc), lines = $('.calc-lines', rc), totalEl = $('#calc-total', rc), refBox = $('.calc-ref', rc), cst = $('.form-status', rc), capEl = $('.calc-cap', rc);
+    var money = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+    var esc = function (t) { var x = d.createElement('span'); x.textContent = t; return x.innerHTML; };
+    var clampPages = function (v) { return Math.max(0, Math.min(50, parseInt(v, 10) || 0)); };
+    var chk = $('.calc-check', rc), chkSt = $('.calc-check-status', rc), last = null;
+    var plat = function () { return $('input[name=platform]:checked', rc); };
+    var label = function (f, p) { return p !== 'web' && f.dataset.app ? f.dataset.app : f.value; };
+    /* Show the chosen platform's sizes and prices */
+    var setPlatform = function () {
+      var p = plat(), k = p.value, unit = p.dataset.unit;
+      $$('[data-for]', rc).forEach(function (g) { g.hidden = g.dataset.for !== k; });
+      $('.calc-unit-title', rc).textContent = 'Extra ' + unit + 's';
+      $('.calc-unit-note', rc).textContent = money(+pages.dataset[k]) + ' per extra ' + unit;
+      $$('input[name=feat]', rc).forEach(function (f) {
+        $('em', f.parentNode).textContent = '+' + money(+f.dataset[k]);
+        var i = $('i', f.parentNode); if (i) i.textContent = label(f, k);
+      });
+      $$('option', rc.support).forEach(function (o, n) { o.textContent = o.value + (n ? ' (+' + money(+o.dataset[k]) + ')' : ' (included)'); });
+      $('.calc-range', rc).textContent = p.dataset.name + ' range: ' + money(p.dataset.min) + ' – ' + money(p.dataset.max) + (p.dataset.plus === '1' ? '+' : '');
+    };
+    var quote = function () {
+      var p = plat(), k = p.value, rows = [], sum = 0;
+      var base = $('input[name=base-' + k + ']:checked', rc); rows.push([base.value, +base.dataset.price]);
+      var n = clampPages(pages.value);
+      if (n) rows.push([n + ' extra ' + p.dataset.unit + (n > 1 ? 's' : ''), n * +pages.dataset[k]]);
+      $$('input[name=feat]:checked', rc).forEach(function (f) { rows.push([label(f, k), +f.dataset[k]]); });
+      var sup = rc.support.options[rc.support.selectedIndex]; if (+sup.dataset[k]) rows.push([sup.value, +sup.dataset[k]]);
+      rows.forEach(function (r) { sum += r[1]; });
+      var sp = rc.speed.options[rc.speed.selectedIndex], pct = +sp.dataset.pct;
+      if (pct) { rows.push([sp.value + ' timeline (+' + pct + '%)', sum * pct / 100]); sum += sum * pct / 100; }
+      var min = +p.dataset.min, max = +p.dataset.max, plus = p.dataset.plus === '1';
+      sum = Math.max(min, Math.round(sum));
+      var over = sum >= max, total = Math.min(sum, max);
+      return { p: p, rows: rows, total: total, over: over, plus: plus, shown: money(total) + (over && plus ? '+' : '') };
+    };
+    var render = function () {
+      var q = quote();
+      lines.innerHTML = q.rows.map(function (r) { return '<li><span>' + esc(r[0]) + '</span><b>' + money(r[1]) + '</b></li>'; }).join('');
+      totalEl.textContent = q.shown;
+      capEl.hidden = !q.over;
+      capEl.textContent = q.plus ? 'This is at the top of our ' + q.p.dataset.name + ' range, so we\'ll send a custom quote.' : 'Capped at our ' + q.p.dataset.name + ' maximum of ' + money(q.total) + '.';
+      refBox.hidden = true; cst.textContent = '';
+      return q;
+    };
+    /* After Calculate the quote is locked: touching any option starts a fresh quote (keeping that one tap),
+       so the reference, Check and email always match what was calculated. */
+    var calcBtn = $('button[type=submit]', rc), locked = false;
+    var unlock = function () {
+      locked = false; last = null; rc.classList.remove('calc-locked');
+      calcBtn.disabled = false; calcBtn.textContent = 'Calculate & get reference';
+    };
+    var resetOptions = function (keep) {
+      var saved = keep && (keep.type === 'checkbox' || keep.type === 'radio' ? keep.checked : keep.tagName === 'SELECT' ? keep.selectedIndex : keep.value);
+      $$('input[type=radio]', rc).forEach(function (r) { r.checked = r.defaultChecked; });
+      $$('input[name=feat]', rc).forEach(function (f) { f.checked = false; });
+      pages.value = 0; rc.speed.selectedIndex = 0; rc.support.selectedIndex = 0;
+      if (keep) { if (keep.type === 'checkbox' || keep.type === 'radio') keep.checked = saved; else if (keep.tagName === 'SELECT') keep.selectedIndex = saved; else keep.value = saved; }
+      if (keep && /^base-/.test(keep.name)) $('input[name=platform][value=' + keep.name.slice(5) + ']', rc).checked = true;
+      setPlatform();
+    };
+    var optionChanged = function (el) {
+      var wasLocked = locked;
+      if (locked) { unlock(); resetOptions(el); }
+      else if (el && el.name === 'platform') setPlatform();
+      render();
+      if (wasLocked) { cst.className = 'form-status ok'; cst.textContent = 'Calculator reset for a new quote. Choose your options and calculate again.'; }
+    };
+    $$('[data-step]', rc).forEach(function (b) { b.onclick = function () {
+      var next = clampPages((parseInt(pages.value, 10) || 0) + +b.dataset.step);
+      if (locked) next = clampPages(+b.dataset.step);
+      pages.value = next; optionChanged(pages);
+    }; });
+    rc.addEventListener('change', function (e) {
+      var n = e.target.name;
+      if (n === 'cemail' || n === 'pages') return;
+      if (n === 'cname' || n === 'country') { if (locked) { unlock(); refBox.hidden = true; cst.className = 'form-status ok'; cst.textContent = 'Details changed. Calculate again to get your reference.'; } return; }
+      optionChanged(e.target);
+    });
+    pages.addEventListener('input', function () { optionChanged(pages); });
+    rc.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var name = rc.cname.value.trim(), cc = rc.country.value;
+      if (!name || !cc) { cst.className = 'form-status err'; cst.textContent = 'Please add your name and country to get a reference number.'; (name ? rc.country : rc.cname).focus(); return; }
+      var q = render();
+      var mon = new Date().toLocaleString('en-US', { month: 'short' }).toUpperCase();
+      var first = name.split(/\s+/)[0];
+      var nm = (first.normalize ? first.normalize('NFD') : first).replace(/[^A-Za-z]/g, '').toUpperCase().slice(0, 12) || 'CLIENT';
+      var ref = ['APRF', mon, cc, nm, q.total].join('-');
+      $('#calc-ref', rc).textContent = ref;
+      var body = 'Hi Slates to States,\n\nMy reference number is ' + ref + '.\nPlease let me know what\'s new on offer.\n\nPlatform: ' + q.p.dataset.name + '\nMy selection:\n' +
+        q.rows.map(function (r) { return '- ' + r[0] + ': ' + money(r[1]); }).join('\n') + '\nEstimated total: ' + q.shown + '\n\n' + name;
+      var mailto = 'mailto:slatestostates@gmail.com?subject=' + encodeURIComponent('Quote reference ' + ref) + '&body=' + encodeURIComponent(body);
+      $('#calc-mail', rc).href = mailto;
+      last = { ref: ref, name: name, body: body, mailto: mailto, quote: {
+        ref: ref, platform: q.p.dataset.name, country: rc.country.options[rc.country.selectedIndex].text,
+        items: q.rows.map(function (r) { return { item: r[0], price: money(r[1]) }; }),
+        total: q.shown, timeline: rc.speed.value, support: rc.support.value } };
+      chk.textContent = 'Check'; chk.disabled = false; chkSt.textContent = '';
+      refBox.hidden = false;
+      locked = true; rc.classList.add('calc-locked');
+      calcBtn.disabled = true; calcBtn.textContent = 'Calculated ✓';
+      cst.className = 'form-status ok'; cst.textContent = 'Your estimate is ready and locked. Changing any option starts a new quote.';
+    });
+    /* Check: send the quote to us through the same worker as the contact form; fall back to a mail draft */
+    chk.onclick = function () {
+      if (!last) return;
+      var email = rc.cemail.value.trim(), cf = $('#contact-form'), url = cf && cf.dataset.endpoint;
+      var say = function (msg, ok) { chkSt.textContent = msg; chkSt.style.color = ok ? '' : '#ffd5d5'; };
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { say('Add your email above so we can reply with offers.', false); rc.cemail.focus(); return; }
+      if (!url) { location.href = last.mailto; return; }
+      chk.disabled = true; chk.textContent = 'Sending…'; say('', true);
+      fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+        name: last.name, email: email, type: 'Quote ' + last.ref, message: last.body, quote: last.quote, page: location.href, company_website: '' }) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || 'Send failed'); }); })
+        .then(function () { chk.textContent = 'Sent ✓'; say("Sent! We'll email you what's new on offer within one business day.", true); })
+        .catch(function () { chk.disabled = false; chk.textContent = 'Check'; say('Could not send, so we opened an email draft instead.', false); location.href = last.mailto; });
+    };
+    $('.calc-copy', rc).onclick = function () {
+      var b = this, t = $('#calc-ref', rc).textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }, function () {});
+    };
+    setPlatform();
+    render();
+  }
+
   /* Live client work: count-up stat, ClassScribe language demo, Madhumohni oil picker */
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function whenVisible(el, cb) {
